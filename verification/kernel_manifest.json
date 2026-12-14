@@ -1,0 +1,103 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "scope": "Existence and pointwise correctness for every deterministic version-space minimizer. PAC probability and lower bound are proved in the paper, not Lean.",
+  "sources": {
+    "lean/TriangleRegularization/Core.lean": "a5e69c9cb566db3e4a380fd54526cd334f6d54fa9fca9326b88b64f03af78a90",
+    "lean/TriangleRegularization/Frame.lean": "e4fb41daa325141a2e9d315ca5f174e84f9603a1a9a61a8592e4b4bbb2b051ec"
+  },
+  "checks": {
+    "Frame": {
+      "rc": 0,
+      "elapsed": 2.537776240002131,
+      "all_children_high_water_kib": 832760,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "axioms": []
+    },
+    "Core": {
+      "rc": 0,
+      "elapsed": 2.2055505249882117,
+      "all_children_high_water_kib": 861244,
+      "log_sha256": "04820eca562bc6746598446d9330a9c3801013369f4314c6ebb677177beb84e1",
+      "axioms": [
+        [
+          "TriangleRegularization.Frame.name_eq_union",
+          [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        ],
+        [
+          "TriangleRegularization.Frame.label_bits_injective",
+          [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        ],
+        [
+          "TriangleRegularization.score_eq_zero",
+          [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        ],
+        [
+          "TriangleRegularization.minimizer_exists",
+          [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        ],
+        [
+          "TriangleRegularization.topper_class",
+          [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        ],
+        [
+          "TriangleRegularization.one_seen_witness",
+          [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        ],
+        [
+          "TriangleRegularization.all_star_witness",
+          [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        ],
+        [
+          "TriangleRegularization.all_minimizers_correct",
+          [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        ],
+        [
+          "TriangleRegularization.error_only_in_unhit_cell",
+          [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        ]
+      ]
+    }
+  },
+  "independent_import": {
+    "rc": 0,
+    "axioms_count": 9,
+    "sha256": "04820eca562bc6746598446d9330a9c3801013369f4314c6ebb677177beb84e1"
+  }
+}

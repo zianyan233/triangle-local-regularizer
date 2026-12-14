@@ -1,0 +1,240 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor,hyperref}
+\geometry{a4paper,left=26mm,right=26mm,top=21mm,bottom=21mm}
+\definecolor{ink}{HTML}{1B4B6B}
+\hypersetup{colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={A Local Regularizer for the Triangle Class},pdfauthor={Yuanhongde Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tri}{\mathcal H_\triangle}
+\newcommand{\starlabel}{\mathord{*}}
+\newcommand{\VS}{\operatorname{VS}}
+\title{A Local Regularizer for the Triangle Class}
+\author{Yuanhongde Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer Open Problem 2 of Asilis, Devic, Dughmi, Sharan, and Teng
+(COLT 2024) in the affirmative. Their proposed triangle class is learned
+by a fixed three-level local regularizer. At a query point we count the
+set-valued labels actually emitted by a hypothesis that contain that
+point. Every regularized minimizer is correct outside the target
+triangle and on each of its three cells represented in the sample.
+Consequently every induced learner has realizable PAC sample complexity
+$O(\log(1/\delta)/\varepsilon)$, which is optimal in order. The same
+construction works for the corresponding size-based regularization
+model on this class. This addresses the named example, not the
+separate universality question.
+\end{abstract}
+
+\section{The question and the class}
+In a realizable multiclass problem, a fixed local regularizer is a
+nonnegative score $\psi(h,x)$ depending on the candidate hypothesis
+and test point but not on the sample. At each test point the learner
+may output the label of any empirical-fit hypothesis minimizing
+that score. The rule learns the class only if all such choices
+of minimizers PAC learn it. Open Problem~2 of \cite{open} asks for
+such a rule for the specifically defined class $\tri$, and whether
+it can attain the optimal sample-complexity order.
+
+Let $X$ be countably infinite, as in the source choice $X=\mathbb N$.
+The labels consist of $\starlabel$ and subsets of $X$; $\starlabel$
+is a distinguished non-set label. Take three disjoint finite cells
+$U,V,W$ of equal cardinality and set
+\[
+A=U\cup V,\qquad B=U\cup W,\qquad C=V\cup W.
+\]
+Independently choose one of the incident labels for each of
+$U,V,W$:
+\[
+U: A\ \text{or}\ B,\qquad
+V: A\ \text{or}\ C,\qquad
+W: B\ \text{or}\ C.
+\]
+Each cell carries a constant chosen label; outside their union
+the output is $\starlabel$. The class $\tri$ contains these
+hypotheses over all cell triples. Repeated representations of a
+function give the same hypothesis.
+
+This is the source's eight-hypothesis definition in disjoint-cell
+coordinates. If its printed $|A|=|B|=|C|=2m>0$ and all pairwise
+intersections have size $m$, then the labels are distinct. Even
+without requiring disjoint cells first, a point of triple intersection
+would have no possible output under the three allowed label pairs.
+Once the triple intersection is empty, the pairwise intersections
+exhaust the labels by their sizes. There is a duplicated cell in
+the note's printed constancy item; its eight choices and following
+prose, and the same authors' explicit restatement
+\cite[Appendix C.2, p.~30]{companion}, fix the intended reading.
+The case $m=0$ gives the constant $\starlabel$ hypothesis, and whether
+it is included does not affect the theorem.
+
+\section{The score and the pointwise invariant}
+For a hypothesis $h$ write $\mathcal E(h)$ for the set of labels other
+than $\starlabel$ which $h$ actually emits somewhere. Define
+\[
+\psi(h,x)=\bigl|\{L\in\mathcal E(h):x\in L\}\bigr|.
+\tag{1}\label{score}
+\]
+It is crucial to count only emitted labels, not all three sets in
+a chosen presentation. If $x$ is exterior, its score is $0$; if
+$x$ is in a cell, every name containing it is one of the two incident
+names and the chosen label is among them. Thus (1) takes values in
+$\{0,1,2\}$, is zero exactly when $h(x)=\starlabel$, and a score of one
+identifies a unique emitted label containing $x$. Its minimum is
+attained on every nonempty version space.
+
+\begin{theorem}\label{pointwise}
+Let $t\in\tri$ be the target of a finite realizable sample $S$ and
+fix any triangle presentation of $t$. For every query $x$, any
+version-space minimizer of (1) predicts $t(x)$ whenever $x$ is
+exterior or in a cell hit by $S$.
+\end{theorem}
+
+\begin{proof}
+We split according to the number of distinct non-special labels
+observed in $S$. If there are none, use three singleton cells outside
+the finite set of sample points and the query. This produces a
+consistent score-zero witness. Every minimizer predicts $\starlabel$.
+No nonempty target cell can have been hit.
+
+Suppose next that exactly one set label, $A$, was observed. Each
+consistent hypothesis emits $A$, and every sample point labeled
+$\starlabel$ is outside $A$, since the target emits $A$. Split $A=U'
+\sqcup V'$ into equal halves, with $x\in V'$ if $x\in A$.
+There is a fresh half-sized set $W'$ disjoint from $A$, the sample
+points and $x$. Consider the triangle hypothesis predicting $A$
+on $U'\cup V'$, $U'\cup W'$ on $W'$, and $\starlabel$ elsewhere.
+This witness is consistent. For $x\notin A$ it has score zero.
+For $x\in A$ its score is one: its second emitted label
+$U'\cup W'$ does not contain the query. Every consistent hypothesis
+has $A$ among its emitted labels containing $x$ in this case, so
+every score minimizer must predict $A$. This recovers both the
+exterior and all hit cells of the target.
+
+Finally suppose two distinct set labels $A,B$ were observed. Every
+consistent triangle's presentation includes both. Its remaining name
+must be $A\triangle B$ (symmetric difference), since the two labels
+cover all three disjoint cells. Its three cells are therefore fixed.
+Consequently every consistent hypothesis is correct on the exterior and
+on each sampled cell, by the constancy on that cell. This holds for
+every tie resolution, as required.
+\end{proof}
+
+There is no necessity to enumerate an infinite version space. With
+at most one set label in the sample the proof gives the forced
+prediction. Otherwise two observed set labels reconstruct the
+triangle and there are at most eight orientations to check for
+consistency and minimum score. For natural-number coordinates and
+explicit finite set labels these operations are polynomial in the
+sample and query representation.
+
+\section{Sample complexity}
+\begin{theorem}\label{PAC}
+For any realizable distribution, any learner induced by (1), and
+$m$ independent training draws, the probability of population error
+greater than $\varepsilon\in(0,1)$ is at most
+$7(1-\varepsilon)^m$. Conversely, no (even improper randomized)
+learner for $\tri$ has sample complexity less than
+\[
+\frac{\log(1/(2\delta))}{-\log(1-2\varepsilon)}
+\]
+for $0<\varepsilon\le 1/4$ and $0<\delta\le 1/4$.
+In particular the order is $\Theta(\log(1/\delta)/\varepsilon)$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{pointwise}, the error region is contained in the
+union of the unhit target cells. If error exceeds $\varepsilon$,
+some nonempty subfamily of cells whose union has mass greater than
+$\varepsilon$ was missed by all draws. There are at most seven
+nonempty subfamilies. Missing any particular such union has
+probability at most $(1-\varepsilon)^m$. The union bound yields
+the claim and applies to all possible tie choices simultaneously.
+
+For the converse, choose a singleton cell point $x$ and an exterior
+point $z$. Choose two target orientations that disagree only at
+$x$. In both worlds the input marginal gives mass $2\varepsilon$ to
+$x$ and $1-2\varepsilon$ to $z$. The event that the entire sample
+is at $z$ has probability $(1-2\varepsilon)^m$, and the observed
+sample is identical in both worlds. Conditional on this event,
+averaged across the two worlds, the learner is wrong at $x$ with
+probability at least one half, also for a randomized learner.
+Being wrong at $x$ gives error more than $\varepsilon$.
+To succeed in both worlds therefore requires
+$\frac12(1-2\varepsilon)^m\le\delta$. Taking logarithms yields the
+lower bound. For the stated parameter range,
+$-\log(1-2\varepsilon)\le 4\varepsilon$ and
+$\log(1/(2\delta))\ge \frac12\log(1/\delta)$.
+\end{proof}
+
+\section{Scope and source conventions}
+The score also handles the corresponding \emph{size-based} model
+from \cite[Definition 17]{companion} on this specific class:
+add $\psi(h,x)/(3(m+1))$ to the normalized empirical loss. For a
+nonempty realizable sample, any inconsistent hypothesis pays at
+least $1/m$, strictly larger than the maximum $2/(3(m+1))$
+score of a consistent one; minimizing on the version space is
+unchanged. This does not settle their universal Conjecture 18.
+Separate general impossibility results \cite{hou,limits}
+use different classes, so there is no contradiction.
+
+Under a wholly literal interpretation of the duplicated constancy
+item in \cite{open}, the third cell could instead vary from point
+to point, contrary to the source's eight-hypothesis declaration
+and companion description. That other class is not PAC learnable.
+For any sample size $m$, fix a third cell with at least $\max(2m,1)$
+points and let its binary labels be independent fair choices while
+the other cells are fixed. Under the uniform measure on that
+third cell, unseen points carry independent fair labels conditional
+on the training data. Averaging over the assignments gives expected
+risk at least $1/4$, hence some fixed target has expected risk at
+least $1/4$ and violates a fixed positive accuracy/confidence
+requirement. This distinction explains why the companion source is
+needed for the exact crosswalk.
+
+\paragraph{Verification scope.}
+The mathematical sample-complexity argument is given in full above.
+The companion Lean~4.33.1 development verifies the deterministic
+pointwise invariant for every minimizer and the version-space
+witnesses. Nine declarations were checked in the build and again
+through an independent import; all depend only on the three
+standard Lean axioms. The probabilistic PAC argument and lower
+bound are proved above rather than formalized in Lean.
+Finite exact checks enumerate both the score-minimizer labels
+and example missed-cell probability tables; finite tests are
+not the proof of the PAC result.
+
+\paragraph{Development disclosure.}
+This independent work used AI assistance in problem screening,
+construction, drafting, and verification preparation. It is not
+a peer-reviewed publication, and the cited conference is the
+source of the problem, not a claim of acceptance.
+
+\begin{thebibliography}{9}
+\bibitem{open}
+J.~Asilis, S.~Devic, S.~Dughmi, V.~Sharan, and S.-H.~Teng.
+Open Problem: Can Local Regularization Learn All Multiclass Problems?
+\emph{COLT}, PMLR 247:5301--5305, 2024.
+\url{https://proceedings.mlr.press/v247/asilis24b.html}.
+
+\bibitem{companion}
+J.~Asilis, S.~Devic, S.~Dughmi, V.~Sharan, and S.-H.~Teng.
+Regularization and Optimal Multiclass Learning.
+\emph{COLT}, PMLR 247:260--310, 2024.
+\url{https://proceedings.mlr.press/v247/asilis24a.html}.
+
+\bibitem{hou}
+E.~Hou.
+Local Regularization Does Not Characterize Multiclass PAC Learnability.
+\url{https://arxiv.org/abs/2607.23449}, 2026.
+
+\bibitem{limits}
+J.~Asilis, S.~Dughmi, V.~Sharan, A.~Sun, S.-H.~Teng, and C.~Wang.
+Algorithmic Principles For Multiclass Learning Are Hard To Come By:
+Limits of Regularization and Proper Learning.
+\url{https://arxiv.org/abs/2608.26516v2}, 2026.
+\end{thebibliography}
+\end{document}

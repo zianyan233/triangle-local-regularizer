@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and its formalization if you use them."
+title: "A Local Regularizer for the Triangle Class"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+license: MIT

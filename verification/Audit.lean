@@ -1,0 +1,13 @@
+module
+
+import TriangleRegularization.Core
+
+#print axioms TriangleRegularization.Frame.name_eq_union
+#print axioms TriangleRegularization.Frame.label_bits_injective
+#print axioms TriangleRegularization.score_eq_zero
+#print axioms TriangleRegularization.minimizer_exists
+#print axioms TriangleRegularization.topper_class
+#print axioms TriangleRegularization.one_seen_witness
+#print axioms TriangleRegularization.all_star_witness
+#print axioms TriangleRegularization.all_minimizers_correct
+#print axioms TriangleRegularization.error_only_in_unhit_cell

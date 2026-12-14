@@ -1,0 +1,9 @@
+.lake/
+*.olean
+*.olean.*
+*.ir
+*.ir.sig
+*.aux
+*.log
+*.out
+__pycache__/

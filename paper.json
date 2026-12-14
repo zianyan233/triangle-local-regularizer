@@ -1,0 +1,26 @@
+{
+  "title": "A Local Regularizer for the Triangle Class",
+  "status": "preprint",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang"
+    }
+  ],
+  "date": "2026-12-14",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "problemSources": [
+    {
+      "label": "COLT 2024 · Open Problem 2, PDF p. 4",
+      "url": "https://proceedings.mlr.press/v247/asilis24b/asilis24b.pdf#page=4"
+    },
+    {
+      "label": "COLT 2024 companion · Appendix C.2, PDF p. 30",
+      "url": "https://proceedings.mlr.press/v247/asilis24a/asilis24a.pdf#page=30"
+    }
+  ],
+  "aiDisclosure": "AI assistance was used to develop and check this work, which has not undergone peer review.",
+  "verification": "Lean 4.33.1 verifies minimizer existence and pointwise correctness for every admissible tie; nine probes use only the three standard axioms. The full PAC probability argument and two-point lower bound are proved in the paper."
+}
