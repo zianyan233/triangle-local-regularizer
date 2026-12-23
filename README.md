@@ -1,5 +1,7 @@
 # A Local Regularizer for the Triangle Class
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25554470.svg)](https://doi.org/10.5281/zenodo.25554470)
+
 This preprint answers the class-specific Open Problem 2 from Asilis, Devic, Dughmi, Sharan and Teng, COLT 2024. A fixed three-level score counts the set-valued labels actually emitted by a hypothesis that contain the queried point. All minimizing hypotheses predict correctly outside the target triangle and on its sampled cells. The resulting realizable PAC sample complexity is optimal in order.
 
 **Problem source:** [COLT 2024 · Open Problem 2, PDF p. 4](https://proceedings.mlr.press/v247/asilis24b/asilis24b.pdf#page=4)
